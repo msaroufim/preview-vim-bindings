@@ -1,10 +1,10 @@
-# Preview Vim Bindings
+# Preview and Codex Vim Bindings
 
-Small Hammerspoon config that makes macOS Preview feel more Vim-like for PDF/image reading, with smooth pixel scrolling.
+Small Hammerspoon config that makes macOS Preview and the Codex app feel more Vim-like, with smooth pixel scrolling.
 
 ## What It Does
 
-When Preview is the frontmost app:
+When Preview is the frontmost app, these bindings are always active:
 
 | Key | Action |
 | --- | --- |
@@ -18,7 +18,24 @@ When Preview is the frontmost app:
 | `G` | Jump to bottom |
 | `Cmd-Alt-Ctrl-R` | Reload Hammerspoon config |
 
-The bindings only consume unmodified keys in Preview. Shortcuts like `Cmd-Tab`, `Cmd-W`, `Cmd-F`, and typing into Preview search/text fields pass through normally.
+When Codex is the frontmost app:
+
+| Key | Action |
+| --- | --- |
+| `Esc` | Toggle Codex navigation mode |
+| `j` | Smooth scroll down in navigation mode |
+| `k` | Smooth scroll up in navigation mode |
+| `h` | Smooth scroll left in navigation mode |
+| `l` | Smooth scroll right in navigation mode |
+| `d` | Smooth half-page down in navigation mode |
+| `u` | Smooth half-page up in navigation mode |
+| `gg` | Jump to top in navigation mode |
+| `G` | Jump to bottom in navigation mode |
+| `i` or `a` | Leave Codex navigation mode |
+
+Codex uses a navigation mode because the app does not currently expose the prompt box as a normal macOS text field through Accessibility. Keeping Codex bindings mode-based avoids swallowing normal typing.
+
+The bindings only consume unmodified keys in their active contexts. Shortcuts like `Cmd-Tab`, `Cmd-W`, and `Cmd-F` pass through normally.
 
 ## Install
 
